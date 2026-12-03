@@ -19,6 +19,7 @@ export type Database = {
           author_key: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           author_key: string
           created_at?: string
@@ -39,6 +40,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_key: string
           lang?: string
@@ -65,6 +67,7 @@ export type Database = {
           id: number
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -83,6 +86,7 @@ export type Database = {
           id: number
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -104,6 +108,7 @@ export type Database = {
           resolved_at: string | null
           trace_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -148,6 +153,7 @@ export type Database = {
           trace_type: string
           transcript: string | null
         }
+        ComputedFields: never
         Insert: {
           audio_path?: string | null
           author_key?: string | null
@@ -191,6 +197,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -211,7 +218,7 @@ export type Database = {
     }
     Functions: {
       get_trace_markers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           author: string
           created_at: string
