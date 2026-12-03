@@ -6,6 +6,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import Support from "./pages/Support";
 import Privacy from "./pages/Privacy";
+import ChildSafety from "./pages/ChildSafety";
 import NotFound from "./pages/NotFound";
 import Landing from "./pages/Landing";
 import { Capacitor } from "@capacitor/core";
@@ -30,6 +31,7 @@ const App = () => (
         <Route path="/auth" element={<Auth />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/support" element={<Support />} />
+        <Route path="/child-safety" element={<ChildSafety />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

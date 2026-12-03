@@ -17,6 +17,7 @@ const copies = {
     playAlt: "Télécharger TraceOn sur Google Play",
     privacy: "Confidentialité",
     support: "Assistance",
+    childSafety: "Sécurité des enfants",
   },
   en: {
     tagline: "Some words belong to a place.",
@@ -31,6 +32,7 @@ const copies = {
     playAlt: "Download TraceOn on Google Play",
     privacy: "Privacy",
     support: "Support",
+    childSafety: "Child Safety",
   },
 } as const;
 
@@ -89,6 +91,8 @@ const Landing = () => {
         <Link to="/privacy" className="underline-offset-2 hover:underline">{copy.privacy}</Link>
         <span className="mx-2">·</span>
         <Link to="/support" className="underline-offset-2 hover:underline">{copy.support}</Link>
+        <span className="mx-2">·</span>
+        <Link to="/child-safety" className="underline-offset-2 hover:underline">{copy.childSafety}</Link>
         <span className="mx-2">·</span>© TraceOn
       </footer>
     </main>
