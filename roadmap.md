@@ -1,5 +1,10 @@
 # Feuille de route
 
+## Sécurité — sélection du 9 décembre 2026
+- [x] Vérifier et tester que seul l’utilisateur concerné peut contrôler son rôle administrateur ; refus réel 401 confirmé.
+- [x] Vérifier et tester que le serveur refuse le contenu des traces suspendues ; refus réel 404 confirmé.
+- [x] Classer les trois alertes de lecture anonyme et de position falsifiable comme limites assumées du fonctionnement sans compte, sans modifier la lecture normale.
+
 ## Sécurité — demande actuelle
 - [x] Refuser le dépôt texte si l’analyse IA est absente, en panne ou invalide ; tests de refus réussis et create-trace déployé. Dépôt réel avec IA non vérifié.
 - [x] Corriger les dépendances embarquées : aucune vulnérabilité connue sur 55 dépendances de production ; verrouillages Bun et npm synchronisés.

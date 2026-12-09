@@ -28,3 +28,11 @@ test("public marker access remains explicit without public trace-table access", 
   expect(migration).toContain("REVOKE ALL PRIVILEGES ON TABLE public.traces FROM PUBLIC, anon, authenticated;");
   expect(migration).toContain("GRANT SELECT, UPDATE, DELETE ON TABLE public.traces TO authenticated;");
 });
+
+test("administrator roles can only be checked for the current user", () => {
+  const roleMigration = readdirSync(directory).sort().reverse().map((name) => readFileSync(new URL(name, directory), "utf8"))
+    .find((sql) => sql.includes("CREATE OR REPLACE FUNCTION public.has_role"));
+  expect(roleMigration).toContain("(_user_id = auth.uid() OR auth.role() = 'service_role')");
+  expect(roleMigration).toContain("REVOKE EXECUTE ON FUNCTION public.has_role(uuid, app_role) FROM anon, public;");
+  expect(roleMigration).toContain("GRANT EXECUTE ON FUNCTION public.has_role(uuid, app_role) TO authenticated, service_role;");
+});

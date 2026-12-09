@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { UNLOCK_RADIUS_METERS, distanceMeters } from "../traces.ts";
+
+Object.defineProperty(globalThis.navigator, "language", { value: "en-US", configurable: true });
+const { UNLOCK_RADIUS_METERS, distanceMeters } = await import("../traces.ts");
 
 test("the app unlock radius is 25 metres", () => {
   expect(UNLOCK_RADIUS_METERS).toBe(25);
@@ -19,4 +21,11 @@ test("the server accepts 25 metres and rejects distances above 25 metres", () =>
   const denies = new Function("d", "RADIUS_M", `return ${rule};`);
   expect(denies(25, radius)).toBe(false);
   expect(denies(25.01, radius)).toBe(true);
+});
+
+test("the server never returns content for a suspended trace", () => {
+  const source = readFileSync(new URL("../../../supabase/functions/trace-content/index.ts", import.meta.url), "utf8");
+  const lookup = source.match(/\.from\("traces"\)([\s\S]*?)\.maybeSingle\(\);/)?.[1];
+  expect(lookup).toContain('.eq("hidden", false)');
+  expect(source).toContain('if (!t) return json({ error: "Trace introuvable" }, 404);');
 });
